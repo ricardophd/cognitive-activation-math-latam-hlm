@@ -1,0 +1,15 @@
+{
+  "_comment": "Reference values from the published analysis. scripts/08_validate.py checks a fresh run against these. Tolerances allow for optimizer and platform differences.",
+  "sample": {"n_students": 63286, "n_schools": 3169, "n_countries": 15},
+  "variance_decomposition": {"icc_country": 0.180, "icc_school": 0.326, "icc_between": 0.506},
+  "reliability": {"alpha_selfefficacy": 0.68},
+  "models": {
+    "M2": {"z_ACCPP": -1.55},
+    "M3": {"z_ACCPP": -1.75, "z_EFMAT": 20.86, "z_ISECF": 8.79, "z_SES_sch": 27.83},
+    "M4": {"z_ACCPP:z_EFMAT": -1.35}
+  },
+  "mediation": {"a": 0.0085, "indirect": 0.178, "ci_includes_zero": true},
+  "meta_analysis": {"pooled": -1.04, "pooled_lo": -2.92, "pooled_hi": 0.83, "I2": 34, "k": 15,
+                    "min_slope": -8.8, "max_slope": 7.1},
+  "descriptives": {"pooled_math_mean": 698.32, "pooled_math_sd": 90.53}
+}

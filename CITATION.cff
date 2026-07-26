@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Replication package: cognitive activation, mathematical confidence, and sixth-grade achievement in Latin America"
+message: "If you use this software, please cite both the software and the associated article."
+type: software
+authors:
+  - family-names: "Author"
+    given-names: "First"
+repository-code: "https://github.com/USERNAME/cognitive-activation-math-latam-hlm"
+license: MIT
+version: 1.0.0
+date-released: "2026-07-25"
+keywords:
+  - cognitive activation
+  - mathematics self-efficacy
+  - multilevel modelling
+  - large-scale assessment
+  - ERCE 2019
+  - Latin America
+references:
+  - type: article
+    title: "When ambitious teaching does not pay off: Cognitive activation, mathematical confidence, and sixth-grade achievement in 15 Latin American school systems"
+    authors:
+      - family-names: "Author"
+        given-names: "First"
+    year: 2026
+  - type: database
+    title: "Estudio Regional Comparativo y Explicativo (ERCE 2019)"
+    authors:
+      - name: "UNESCO-LLECE"
+    year: 2021

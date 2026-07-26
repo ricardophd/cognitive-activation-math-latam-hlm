@@ -1,0 +1,23 @@
+# ERCE microdata is redistributed by UNESCO-LLECE, not by this repository
+data/raw/*
+!data/raw/README.md
+data/interim/
+*.rds
+*.sav
+*.dta
+*.zip
+
+# Generated outputs (regenerate with `make all`)
+outputs/tables/*
+outputs/figures/*
+!outputs/tables/.gitkeep
+!outputs/figures/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
