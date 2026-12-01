@@ -57,18 +57,23 @@ def fit_across_pvs(df: pd.DataFrame, formula: str, terms: list[str],
     """Estimate a model once per plausible value and pool by Rubin's rules."""
     est = {t: [] for t in terms}
     ses = {t: [] for t in terms}
-    school_var, resid_var = [], []
+    school_var, resid_var, ref = [], [], []
     for pv in C.PVS:
         res = fit_mixed(df, formula.replace("PV", pv), groups=groups)
         for t in terms:
             est[t].append(res.params.get(t, np.nan))
             ses[t].append(res.bse.get(t, np.nan))
+        # fixed-part prediction at covariate means, focal predictors at zero
+        xbar = pd.Series(res.model.exog.mean(axis=0), index=res.model.exog_names)
+        xbar[[t for t in ("z_ACCPP", "z_EFMAT", "z_ACCPP:z_EFMAT") if t in xbar]] = 0.0
+        ref.append(float(xbar @ res.fe_params[xbar.index]))
         school_var.append(float(res.cov_re.iloc[0, 0]))
         resid_var.append(float(res.scale))
     out = {t: pool_rubin(est[t], ses[t]) for t in terms}
     out["_school_var"] = float(np.mean(school_var))
     out["_resid_var"] = float(np.mean(resid_var))
     out["_nobs"] = int(len(df))
+    out["_ref_intercept"] = float(np.mean(ref))
     return out
 
 

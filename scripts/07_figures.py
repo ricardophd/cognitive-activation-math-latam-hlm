@@ -1,4 +1,4 @@
-"""Step 7: render Figures 1-5 at 300 dpi."""
+"""Step 7: render manuscript Figures 2-6 as 600 dpi TIFF (Figure 1: 00_framework_figure.py)."""
 import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import warnings
@@ -20,11 +20,11 @@ def main():
     slopes = pd.read_csv(C.OUT_TABLES / "country_slopes.csv")
     table1 = pd.read_csv(C.OUT_TABLES / "table1_descriptives.csv")
 
-    viz.forest_country_slopes(slopes, meta, C.OUT_FIGURES / "fig1_forest.png")
-    viz.coefficient_plot(models["M3"], C.OUT_FIGURES / "fig2_coefficients.png")
-    viz.interaction_plot(models["M4"], C.OUT_FIGURES / "fig3_interaction.png")
-    viz.ecological_scatter(table1, C.OUT_FIGURES / "fig4_ecological.png")
-    viz.variance_bar(icc, C.OUT_FIGURES / "fig5_variance.png")
+    viz.forest_country_slopes(slopes, meta, C.OUT_FIGURES / "fig2_forest.tiff")
+    viz.coefficient_plot(models["M3"], C.OUT_FIGURES / "fig4_coefficients.tiff")
+    viz.interaction_plot(models["M4"], C.OUT_FIGURES / "fig3_interaction.tiff")
+    viz.ecological_scatter(table1, C.OUT_FIGURES / "fig5_ecological.tiff")
+    viz.variance_bar(icc, C.OUT_FIGURES / "fig6_variance.tiff")
     print(f"Figures written to {C.OUT_FIGURES}")
 
 if __name__ == "__main__":

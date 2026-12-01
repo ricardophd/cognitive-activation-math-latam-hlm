@@ -1,8 +1,8 @@
 # Cognitive activation, mathematical confidence, and achievement in Latin America
 
-Replication package for the paper *When ambitious teaching does not pay off:
-Cognitive activation, mathematical confidence, and sixth-grade achievement in 15
-Latin American school systems*, a secondary analysis of **ERCE 2019**
+Replication package for the paper *Where mathematical confidence matters most:
+Cognitive activation, self-efficacy, and sixth-grade achievement in 15 Latin
+American school systems*, a secondary analysis of **ERCE 2019**
 (UNESCO-LLECE) covering **63,286 sixth-grade students in 3,169 schools across 15
 countries**.
 
@@ -66,7 +66,7 @@ Each step writes to `outputs/` and can be run on its own once step 1 has run.
 | 4 | `04_multilevel.py` | Table 3, Models 1 to 4 |
 | 5 | `05_mediation.py` | 2-1-1 mediation with Monte Carlo interval |
 | 6 | `06_meta.py` | Country slopes and random-effects meta-analysis |
-| 7 | `07_figures.py` | Figures 1 to 5 at 300 dpi |
+| 7 | `00_framework_figure.py`, `07_figures.py` | Figure 1, then Figures 2 to 6, as 600 dpi TIFF |
 | 8 | `08_validate.py` | Compares your run against `expected_results.json` |
 
 Step 8 is the one to watch: it re-checks a fresh run against the published

@@ -12,6 +12,7 @@ outputs/tables/*
 outputs/figures/*
 !outputs/tables/.gitkeep
 !outputs/figures/.gitkeep
+!outputs/figures/*.tiff
 
 # Python
 __pycache__/

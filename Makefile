@@ -26,6 +26,7 @@ meta:
 	$(PY) scripts/06_meta.py
 
 figures:
+	$(PY) scripts/00_framework_figure.py
 	$(PY) scripts/07_figures.py
 
 validate:
@@ -35,4 +36,4 @@ test:
 	$(PY) -m pytest tests/ -q
 
 clean:
-	rm -rf data/interim/* outputs/tables/*.csv outputs/tables/*.json outputs/figures/*.png
+	rm -rf data/interim/* outputs/tables/*.csv outputs/tables/*.json outputs/figures/*.tiff
