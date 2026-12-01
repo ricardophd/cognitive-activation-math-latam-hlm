@@ -20,11 +20,11 @@ def main():
     slopes = pd.read_csv(C.OUT_TABLES / "country_slopes.csv")
     table1 = pd.read_csv(C.OUT_TABLES / "table1_descriptives.csv")
 
-    viz.forest_country_slopes(slopes, meta, C.OUT_FIGURES / "fig2_forest.tiff")
+    viz.forest_country_slopes(slopes, meta, C.OUT_FIGURES / "fig5_forest.tiff")
     viz.coefficient_plot(models["M3"], C.OUT_FIGURES / "fig4_coefficients.tiff")
-    viz.interaction_plot(models["M4"], C.OUT_FIGURES / "fig3_interaction.tiff")
-    viz.ecological_scatter(table1, C.OUT_FIGURES / "fig5_ecological.tiff")
-    viz.variance_bar(icc, C.OUT_FIGURES / "fig6_variance.tiff")
+    viz.interaction_plot(models["M4"], C.OUT_FIGURES / "fig6_interaction.tiff")
+    viz.ecological_scatter(table1, C.OUT_FIGURES / "fig2_ecological.tiff")
+    viz.variance_bar(icc, C.OUT_FIGURES / "fig3_variance.tiff")
     print(f"Figures written to {C.OUT_FIGURES}")
 
 if __name__ == "__main__":

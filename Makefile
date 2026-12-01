@@ -1,8 +1,8 @@
-.PHONY: all setup sample descriptives variance models mediation meta figures validate test clean
+.PHONY: all setup sample descriptives variance models mediation meta figures validate weighted test clean
 
 PY := python3
 
-all: sample descriptives variance models mediation meta figures validate
+all: sample descriptives variance models mediation meta figures validate weighted
 
 setup:
 	$(PY) -m pip install -r requirements.txt
@@ -24,6 +24,9 @@ mediation:
 
 meta:
 	$(PY) scripts/06_meta.py
+
+weighted:
+	$(PY) scripts/09_weighted_check.py
 
 figures:
 	$(PY) scripts/00_framework_figure.py

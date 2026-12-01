@@ -10,4 +10,5 @@ echo "==> 5/8 Mediation"                     && python3 scripts/05_mediation.py
 echo "==> 6/8 Country meta-analysis"         && python3 scripts/06_meta.py
 echo "==> 7/8 Figures"                       && python3 scripts/00_framework_figure.py && python3 scripts/07_figures.py
 echo "==> 8/8 Validating against published results" && python3 scripts/08_validate.py
+echo "==> Weighted sensitivity check"       && python3 scripts/09_weighted_check.py
 echo "Done. See outputs/tables and outputs/figures."

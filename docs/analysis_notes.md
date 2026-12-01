@@ -49,11 +49,13 @@ optimizer. `fit_mixed()` catches this and retries with L-BFGS. The scripts
 silence the resulting `ConvergenceWarning`; results were checked against
 alternative optimizers.
 
-## Known deviation from best practice
+## Weights and design-based variance
 
-Standard errors do not use the balanced repeated replicate weights
-(`RWS001`-`RWS100`) that ERCE supplies for design-based variance estimation.
-They use model-based standard errors with normalised weights instead. With
-63,286 cases this is unlikely to change substantive conclusions, but it means
-reported standard errors are modestly optimistic. Implementing BRR is the most
-valuable extension to this code.
+Descriptives and correlations use the normalised student weight. The multilevel,
+mediation and within-country models are unweighted, and none use the balanced
+repeated replicate weights (`RWS001`-`RWS100`). `scripts/09_weighted_check.py`
+re-estimates the focal coefficients by weighted least squares with
+school-clustered standard errors. The signs are unchanged, but the interaction
+is smaller and less precise, and the Model 3 activation coefficient moves just
+below p = .05. A design-based multilevel analysis is the most valuable extension
+to this code.

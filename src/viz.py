@@ -29,7 +29,7 @@ def save_tiff(fig, path):
 
 
 def forest_country_slopes(meta_df, meta, path):
-    """Figure 2: country-specific cognitive-activation slopes with pooled estimate."""
+    """Figure 5: country-specific cognitive-activation slopes with pooled estimate."""
     cn = meta_df["country"].tolist()
     b = meta_df["b"].to_numpy()
     se = meta_df["se"].to_numpy()
@@ -76,7 +76,7 @@ def coefficient_plot(m3, path):
 
 
 def interaction_plot(m4, path):
-    """Figure 3: self-efficacy slope at three levels of cognitive activation."""
+    """Figure 6: self-efficacy slope at three levels of cognitive activation."""
     b_e = m4["z_EFMAT"]["b"]; b_a = m4["z_ACCPP"]["b"]
     b_i = m4["z_ACCPP:z_EFMAT"]["b"]
     intercept = m4["_ref_intercept"]  # prediction with covariates at their means
@@ -96,7 +96,7 @@ def interaction_plot(m4, path):
 
 
 def ecological_scatter(table1, path):
-    """Figure 5: country means of cognitive activation against achievement."""
+    """Figure 2: country means of cognitive activation against achievement."""
     t = table1[table1["Country"] != "Pooled"]
     fig, ax = plt.subplots(figsize=(5.6, 4.6))
     ax.scatter(t["ACCPP"], t["MAT"], color=NAVY, s=30, zorder=3)
@@ -116,7 +116,7 @@ def ecological_scatter(table1, path):
 
 
 def variance_bar(icc, path):
-    """Figure 6: three-level variance decomposition."""
+    """Figure 3: three-level variance decomposition."""
     parts = [("Between\ncountries", icc["icc_country"], RUST),
              ("Between schools\n(within country)", icc["icc_school"], NAVY),
              ("Within schools\n(students)", 1 - icc["icc_between"], GREY)]

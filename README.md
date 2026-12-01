@@ -67,6 +67,7 @@ Each step writes to `outputs/` and can be run on its own once step 1 has run.
 | 5 | `05_mediation.py` | 2-1-1 mediation with Monte Carlo interval |
 | 6 | `06_meta.py` | Country slopes and random-effects meta-analysis |
 | 7 | `00_framework_figure.py`, `07_figures.py` | Figure 1, then Figures 2 to 6, as 600 dpi TIFF |
+| 9 | `09_weighted_check.py` | Weighted sensitivity check of focal coefficients |
 | 8 | `08_validate.py` | Compares your run against `expected_results.json` |
 
 Step 8 is the one to watch: it re-checks a fresh run against the published
@@ -110,8 +111,9 @@ Three features are worth knowing before reading the code:
   school mean of the assessed mathematics teachers. Uruguay lacks the
   mathematics-teacher flag entirely and is excluded, leaving 15 countries.
 - **Weights.** The normalised student weight (`WS`, scaled to 1,000 per country)
-  is used so that countries contribute equally rather than in proportion to
-  population.
+  is used for descriptives and correlations. The multilevel, mediation and
+  within-country models are **unweighted**; `09_weighted_check.py` re-estimates
+  the focal coefficients with weights as a sensitivity analysis.
 
 See [`docs/analysis_notes.md`](docs/analysis_notes.md) for the full rationale.
 
@@ -132,9 +134,10 @@ hard way:
 1. **Cross-sectional.** Associations are not causal. Self-efficacy and
    achievement are reciprocally related, so that coefficient is inflated relative
    to any one-directional effect.
-2. **No replicate weights.** Standard errors are model-based rather than using
-   the BRR replicate weights ERCE supplies, so they are modestly optimistic.
-   This is the most useful contribution a reader could make.
+2. **Unweighted models, no replicate weights.** The multilevel models apply
+   neither survey weights nor the BRR replicate weights ERCE supplies. In the
+   weighted check the interaction is smaller and less precise. A design-based
+   multilevel analysis is the most useful contribution a reader could make.
 3. **Self-reported instruction.** Cognitive activation is a teacher self-report
    and vulnerable to reference-group bias, which is central to interpreting the
    null result rather than incidental to it.
